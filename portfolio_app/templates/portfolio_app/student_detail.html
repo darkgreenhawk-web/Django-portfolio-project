@@ -7,10 +7,13 @@
 <p>Email: {{ student.email }}</p>
 <p>Major: {{ student.get_major_display }}</p>
 
+<p><a href="{% url 'student-update' student.pk %}">Edit Student</a></p>
+
 {% if student.portfolio %}
     <p><a href="{% url 'portfolio-detail' student.portfolio.pk %}">View Portfolio</a></p>
 {% else %}
     <p>No portfolio yet.</p>
+    <p><a href="{% url 'portfolio-create' %}?student={{ student.pk }}">Create Portfolio</a></p>
 {% endif %}
 
 <a href="{% url 'index' %}">Home</a> |
